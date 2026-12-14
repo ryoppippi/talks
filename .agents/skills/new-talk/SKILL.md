@@ -17,15 +17,11 @@ Create a new talk directory. README.md is always created. When mode is `slidev`,
 
 ## Instructions
 
-1. Parse the directory name from `$0`. Validate it starts with a date in `YYYY-MM-DD` format.
-2. If `$1` is not provided, ask the user whether this is a `readme`-only talk or a `slidev` talk.
-3. Extract the date portion (first 10 characters) from the directory name.
-4. **Before generating files, read a recent existing talk's files as reference.** Use `Glob` to find existing `*/README.md` and `*/package.json` files, then `Read` one of the most recent ones to match the current formatting and conventions exactly.
-5. Create the directory if it doesn't exist.
+`$0` must start with a `YYYY-MM-DD` date; its first 10 characters are the date portion. If `$1` is not provided, ask the user whether this is a `readme`-only talk or a `slidev` talk. Create the directory if it doesn't exist.
+
+Match the format and conventions of the most recent existing talk's `README.md` and, for `slidev`, its `package.json`.
 
 ### README.md (always created)
-
-First, read an existing talk's `README.md` (e.g. the most recent one) to match the exact format.
 
 Ask the user for:
 
@@ -34,19 +30,15 @@ Ask the user for:
 - `event`: Event name
 - `eventLink` (optional): Event URL
 
-Generate `README.md` following the same YAML frontmatter format as the referenced file. Omit optional fields (like `eventLink`) if not provided.
+Omit optional fields (like `eventLink`) if not provided.
 
 ### package.json (only when mode is `slidev`)
-
-First, read an existing Slidev talk's `package.json` (e.g. the most recent one) to match the exact format and fields.
 
 Ask the user for:
 
 - `slug`: Short name for the package (e.g. `vimconf`, `findy`). Suggest one based on the directory name.
 
-The date portion is the first 10 characters of `$0` (the `YYYY-MM-DD` part).
-
-Generate `package.json` following the same structure as the referenced file, but with the correct date and slug. The `--base` and `--out` paths must use the date portion only (first 10 chars of `$0`), NOT the full directory name with slug. Use tabs for indentation.
+Use the correct date and slug. The `--base` and `--out` paths use the date portion only, not the full directory name with slug. Use tabs for indentation.
 
 ## Validation
 

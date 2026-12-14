@@ -16,49 +16,27 @@ Open a given URL with agent-browser, extract event information, and create or up
 
 ## Instructions
 
-1. Open the URL with agent-browser:
+Open the URL with agent-browser (binary at `/Users/ryoppippi/.config/claude/skills/agent-browser/agent-browser`) and extract the event title, date, organiser/group name, canonical event URL (connpass, etc.), and any article or recording links. Close the browser session when done.
 
-   ```bash
-   ./agent-browser open "$URL" && ./agent-browser wait --load networkidle && ./agent-browser snapshot -i
-   ```
+```bash
+./agent-browser open "$URL" && ./agent-browser wait --load networkidle && ./agent-browser snapshot -i
+./agent-browser close
+```
 
-   The agent-browser binary is located at `/Users/ryoppippi/.config/claude/skills/agent-browser/agent-browser`.
+If `$1` is not provided, infer the date from the event info and look for a matching existing directory; if ambiguous, ask the user which directory to use or whether to create a new one. If the URL points to an article or report rather than an event page, find the matching talk directory by date or title and add it as `article`.
 
-2. Extract relevant event information from the page using `./agent-browser get text` or `./agent-browser eval`. Look for:
-   - Event title
-   - Event date
-   - Event organiser/group name
-   - The canonical event URL (connpass, etc.)
-   - Any article or recording links
+If README.md exists, update or add the relevant fields. Otherwise create one in the format of a recent existing talk's README.md. Frontmatter fields, as appropriate:
 
-3. Close the browser session when done:
-
-   ```bash
-   ./agent-browser close
-   ```
-
-4. If `$1` (directory) is not provided:
-   - Try to infer the date from the extracted event info
-   - Check if a matching directory already exists using `Glob`
-   - If ambiguous, ask the user which directory to use or whether to create a new one
-
-5. Check if the target directory and README.md already exist:
-   - If README.md exists, read it and update/add the relevant fields (e.g. `eventLink`, `article`, `videoLink`)
-   - If README.md does not exist, read a recent existing talk's README.md as reference for format, then create a new one with the extracted metadata
-
-6. For README.md frontmatter, use these fields as appropriate:
-   - `title`: Talk title
-   - `date`: Event date in `YYYY-MM-DD` format
-   - `lang`: `ja` or `en`
-   - `event`: Event name / organiser
-   - `eventLink`: Event page URL
-   - `article`: Article or report URL (if applicable)
-   - `videoLink`: Recording URL (if applicable)
-
-7. If the URL points to an article or report (not an event page), find the matching talk directory by date or title, and add it as an `article` field.
+- `title`: Talk title
+- `date`: Event date in `YYYY-MM-DD` format
+- `lang`: `ja` or `en`
+- `event`: Event name / organiser
+- `eventLink`: Event page URL
+- `article`: Article or report URL (if applicable)
+- `videoLink`: Recording URL (if applicable)
 
 ## Validation
 
-- Always confirm with the user before creating a new directory
+- Confirm with the user before creating a new directory
 - If updating an existing README.md, show what will be changed before applying
 - Do not overwrite existing fields unless the user explicitly asks
